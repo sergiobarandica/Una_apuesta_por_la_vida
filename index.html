@@ -1,0 +1,740 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Una apuesta por la vida</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&display=swap">
+<style>
+/* Layout: aula proyectada. Escenario de diapositivas grande y cajón de guión para el docente (tecla G). Azul petróleo para las ideas del capítulo, coral para SST. */
+/* Tema único oscuro: tarjetas en tonos oscuros que se aclaran al seleccionarlas */
+:root{
+  color-scheme:dark;
+  --bg:#0D0722; --surface:#1A1038; --sunk:#120A2A; --ink:#F1ECFF; --muted:#B0A3DA; --line:#33246A;
+  --pine:#9B6BFF; --pine-soft:#2A1A5A;
+  --amber:#FF5FA8; --amber-soft:#3D1433; --amber-ink:#FFC2E2;
+  --slate:#7AA2FF; --slate-soft:#1C2356;
+  --lift:#4A3596; --lift-2:#33246A; --lift-amber:#6A2457;
+  --shadow-rgb:0,0,0; --glow-rgb:155,107,255; --glow2-rgb:255,95,168;
+  --f-display:"Space Grotesk","Source Sans 3","Segoe UI",Arial,sans-serif;
+  --f-body:"Source Sans 3","Myriad Pro","Segoe UI",Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+.ic{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.35em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:var(--pine);flex:none}
+.ic.sst{color:var(--amber)}
+
+[hidden]{display:none!important}
+html,body{height:100%}
+body{
+  position:relative;overflow-x:hidden;
+  background-color:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.45;
+}
+body::before,body::after{content:"";position:fixed;z-index:-1;pointer-events:none}
+body::before{top:-20vmax;right:-15vmax;width:55vmax;height:55vmax;transform:rotate(20deg);
+  border-radius:38% 62% 55% 45%/48% 42% 58% 52%;
+  background:linear-gradient(135deg,rgba(var(--glow-rgb),.5),rgba(var(--glow2-rgb),.4));opacity:.28}
+body::after{bottom:-22vmax;left:-16vmax;width:52vmax;height:52vmax;transform:rotate(-14deg);
+  border-radius:55% 45% 62% 38%/42% 58% 42% 58%;
+  background:linear-gradient(135deg,rgba(var(--glow2-rgb),.4),rgba(var(--glow-rgb),.45));opacity:.24}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.slide{animation:none!important}}
+@keyframes slideIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.slide:not([hidden]){animation:slideIn .4s cubic-bezier(.2,.7,.3,1) both}
+
+.app{display:grid;grid-template-rows:auto 1fr auto;height:100%;min-height:0}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:relative;
+  padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  background:linear-gradient(180deg,var(--surface),var(--surface));
+  box-shadow:0 1px 0 rgba(var(--shadow-rgb),.05),0 6px 18px -12px rgba(var(--shadow-rgb),.35)}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+  background:linear-gradient(90deg,var(--pine),var(--amber) 60%,var(--amber))}
+.brand{font-family:var(--f-display);font-weight:600;letter-spacing:.01em;font-size:15.5px;display:flex;align-items:center;gap:10px;min-width:0}
+.brand .tag{font-family:var(--f-mono);font-weight:500;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.chev{display:inline-block;width:20px;height:20px;background:linear-gradient(135deg,var(--pine),var(--slate) 55%,var(--amber));
+  border-radius:38% 62% 55% 45%/48% 42% 58% 52%;flex:none;
+  box-shadow:0 2px 6px -1px rgba(var(--glow2-rgb),.55),inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.spacer{flex:1}
+.btn{border:1px solid var(--line);background:linear-gradient(180deg,var(--surface),var(--sunk));border-radius:10px;padding:7px 13px;font-family:var(--f-display);font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:6px;
+  box-shadow:0 1px 2px rgba(var(--shadow-rgb),.08);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.btn:hover{border-color:var(--pine);transform:translateY(-1px);box-shadow:0 4px 10px rgba(var(--shadow-rgb),.14)}
+.btn:active{transform:translateY(0)}
+.btn[aria-pressed="true"]{background:linear-gradient(135deg,var(--pine),rgb(var(--glow-rgb)));color:var(--bg);border-color:var(--pine);box-shadow:0 4px 14px -4px rgba(var(--glow-rgb),.6)}
+.btn.solid{background:linear-gradient(135deg,var(--ink),var(--pine));color:var(--bg);border-color:var(--ink);box-shadow:0 4px 14px -4px rgba(var(--glow-rgb),.55)}
+.kbd{font-family:var(--f-mono);font-size:11px;border:1px solid currentColor;border-radius:4px;padding:0 4px;opacity:.7}
+
+.main{display:grid;grid-template-columns:1fr;min-height:0}
+.app.notes-open .main{grid-template-columns:minmax(0,1fr) minmax(340px,34%)}
+.stage{overflow:auto;min-width:0;padding-block:clamp(20px,4vh,48px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.slide{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(16px,2.4vh,28px)}
+.eyebrow{font-family:var(--f-display);font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--pine);display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.eyebrow::before{content:"";width:9px;height:9px;border-radius:3px;flex:none;background:linear-gradient(135deg,var(--pine),var(--amber));box-shadow:0 0 0 4px rgba(var(--glow-rgb),.14)}
+.eyebrow .min{color:var(--muted);font-weight:600;text-transform:none;letter-spacing:0}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.05;text-transform:uppercase;font-weight:700}
+h1{font-size:clamp(38px,6.4vw,84px);letter-spacing:-.01em;
+  color:var(--pine);background:linear-gradient(120deg,var(--pine) 0%,var(--pine) 45%,var(--amber) 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+h2{font-size:clamp(28px,4vw,50px);letter-spacing:-.005em;position:relative;padding-bottom:16px;display:inline-block}
+h2::after{content:"";position:absolute;left:0;bottom:0;width:58px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--pine),var(--amber))}
+h3{font-size:clamp(18px,1.8vw,22px);font-weight:700}
+.lead{font-size:clamp(19px,2vw,26px);line-height:1.4;max-width:48ch;margin:0}
+p{margin:0}
+.muted{color:var(--muted)}
+.hl{background:linear-gradient(transparent 60%,var(--amber-soft) 60%);padding:0 2px}
+
+.with-art{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
+.with-art>div{display:flex;flex-direction:column;gap:clamp(12px,2vh,20px);min-width:0}
+.art{width:clamp(150px,21vw,270px);height:auto;max-width:100%;display:block}
+.callout .art{width:clamp(150px,18vw,230px);align-self:center;margin-top:4px}
+.cover{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end}
+.thesis{border-left:4px solid var(--amber);padding:8px 0 8px 20px;font-size:clamp(18px,1.8vw,23px);line-height:1.45;
+  background:linear-gradient(90deg,rgba(var(--glow2-rgb),.08),transparent 70%);border-radius:0 12px 12px 0}
+.meta{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-family:var(--f-mono);font-size:12px;padding:5px 12px;border-radius:99px;background:linear-gradient(180deg,var(--surface),var(--sunk));color:var(--muted);border:1px solid var(--line);box-shadow:0 1px 2px rgba(var(--shadow-rgb),.06)}
+
+.ask{font-family:var(--f-display);font-weight:700;font-size:clamp(26px,3.6vw,44px);line-height:1.1}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.col{background:linear-gradient(165deg,var(--surface),var(--sunk));border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;min-height:230px;min-width:0;
+  box-shadow:0 2px 6px rgba(var(--shadow-rgb),.06);transition:box-shadow .2s ease,transform .2s ease}
+.col header{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.col .num{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.col .label{font-family:var(--f-display);font-weight:700;font-size:18px}
+.col .reveal{font-size:15px;color:var(--muted);line-height:1.35}
+.col.revealed[data-k="ley"]{border-top:6px solid var(--slate);box-shadow:0 10px 22px -14px rgba(var(--shadow-rgb),.4)}
+.col.revealed[data-k="costo"]{border-top:6px solid var(--amber);box-shadow:0 10px 22px -14px rgba(var(--glow2-rgb),.35)}
+.col.revealed[data-k="persona"]{border-top:6px solid var(--pine);box-shadow:0 10px 22px -14px rgba(var(--glow-rgb),.35)}
+.items{display:flex;flex-direction:column;gap:6px;flex:1}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:16px;display:flex;gap:8px;justify-content:space-between;align-items:flex-start;box-shadow:0 1px 2px rgba(var(--shadow-rgb),.05)}
+.item button{border:0;background:none;color:var(--muted);font-size:16px;line-height:1;padding:2px}
+.empty{font-size:14px;color:var(--muted);border:1.5px dashed var(--line);border-radius:10px;padding:10px}
+.add{display:flex;gap:6px}
+.add input{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:7px 10px;font:inherit;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.stairs{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;min-height:340px}
+.stairs::before{content:"";position:absolute;inset:-18px -10px auto -10px;height:60%;z-index:-1;border-radius:24px;
+  background:radial-gradient(70% 100% at 10% 100%, rgba(var(--glow-rgb),.16), transparent 70%),
+             radial-gradient(70% 100% at 90% 0%, rgba(var(--glow2-rgb),.14), transparent 70%)}
+.step{border:0;text-align:left;border-radius:14px 14px 0 0;padding:16px;display:flex;flex-direction:column;gap:6px;justify-content:flex-start;background:linear-gradient(165deg,var(--pine-soft),var(--surface));border-top:5px solid var(--pine);min-width:0;
+  box-shadow:0 10px 20px -16px rgba(var(--shadow-rgb),.5);transition:transform .2s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease}
+.step:hover{background:linear-gradient(165deg,var(--amber-soft),var(--surface));border-top-color:var(--amber);transform:translateY(-4px);box-shadow:0 16px 28px -16px rgba(var(--glow2-rgb),.45)}
+.step .n{font-family:var(--f-mono);font-size:12px;color:var(--muted);display:flex;align-items:center}
+.step .t{font-family:var(--f-display);font-weight:650;font-size:clamp(17px,1.7vw,22px);line-height:1.1}
+.step .q{font-size:15px;line-height:1.3;color:var(--muted)}
+.step:nth-child(1){height:42%}.step:nth-child(2){height:56%}.step:nth-child(3){height:70%}.step:nth-child(4){height:85%}.step:nth-child(5){height:100%}
+
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);flex-wrap:wrap;box-shadow:0 1px 2px rgba(var(--shadow-rgb),.06)}
+.seg button{border:0;background:none;padding:9px 16px;font-family:var(--f-display);font-weight:600;font-size:15px;transition:background .15s ease,color .15s ease}
+.seg button[aria-pressed="true"]{background:linear-gradient(135deg,var(--ink),var(--pine));color:var(--bg)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.dims{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.dims li{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line);font-size:17px;transition:opacity .2s,box-shadow .2s}
+.dims li.on{box-shadow:0 2px 8px -4px rgba(var(--glow-rgb),.5)}
+.dims li .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--muted);flex:none}
+.dims li.on .dot{background:var(--pine);border-color:var(--pine);box-shadow:0 0 0 3px rgba(var(--glow-rgb),.2)}
+.dims li.off{opacity:.38}
+.dims li.off span:last-child{text-decoration:line-through}
+.callout{background:linear-gradient(165deg,var(--surface),var(--sunk));border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 3px 10px rgba(var(--shadow-rgb),.06)}
+.callout.amber{background:linear-gradient(165deg,var(--amber-soft),var(--surface));border-color:rgba(var(--glow2-rgb),.3);color:var(--ink)}
+.callout .k{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.big{font-size:clamp(18px,1.8vw,22px);line-height:1.4}
+
+.virtues{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.virtue{border:1px solid var(--line);background:linear-gradient(165deg,var(--surface),var(--sunk));border-radius:14px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:140px;min-width:0;
+  box-shadow:0 2px 8px rgba(var(--shadow-rgb),.06);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.virtue:hover{transform:translateY(-3px);box-shadow:0 10px 20px -12px rgba(var(--shadow-rgb),.3)}
+.virtue .t{font-family:var(--f-display);font-weight:650;font-size:20px}
+.virtue .d{font-size:15px;color:var(--muted);line-height:1.35}
+.virtue .s{font-size:15px;line-height:1.35;border-top:1px dashed var(--line);padding-top:6px}
+.virtue[aria-expanded="false"] .s{display:none}
+.virtue[aria-expanded="true"]{border-color:var(--amber);box-shadow:0 10px 22px -12px rgba(var(--glow2-rgb),.35)}
+.choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.choice button{border:1px solid var(--line);background:linear-gradient(165deg,var(--surface),var(--sunk));border-radius:12px;padding:14px;font-family:var(--f-display);font-weight:600;font-size:17px;text-align:left;
+  box-shadow:0 2px 6px rgba(var(--shadow-rgb),.06);transition:transform .15s ease,box-shadow .15s ease}
+.choice button:hover{transform:translateY(-2px)}
+.choice button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+
+.spectrum{display:flex;flex-direction:column;gap:14px}
+.spectrum input{width:100%;accent-color:var(--amber);appearance:none;height:28px;background:transparent;cursor:pointer}
+.spectrum input::-webkit-slider-runnable-track{height:9px;border-radius:99px;background:linear-gradient(90deg,var(--slate),var(--pine) 50%,var(--amber))}
+.spectrum input::-moz-range-track{height:9px;border-radius:99px;background:linear-gradient(90deg,var(--slate),var(--pine) 50%,var(--amber))}
+.spectrum input::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border-radius:50%;margin-top:-7.5px;background:var(--surface);border:4px solid var(--ink);box-shadow:0 3px 8px rgba(var(--shadow-rgb),.35)}
+.spectrum input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--surface);border:4px solid var(--ink);box-shadow:0 3px 8px rgba(var(--shadow-rgb),.35)}
+.ends{display:flex;justify-content:space-between;font-family:var(--f-display);font-weight:600;font-size:15px}
+.ends span:nth-child(2){color:var(--pine)}
+.verdict{min-height:120px}
+.defs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.def{background:linear-gradient(165deg,var(--surface),var(--sunk));border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;
+  box-shadow:0 2px 8px rgba(var(--shadow-rgb),.06);transition:border-color .2s,box-shadow .2s,transform .2s}
+.def .k{font-family:var(--f-display);font-weight:650;font-size:19px}
+.def p{font-size:16px;line-height:1.45}
+.def .src{font-size:14px;color:var(--muted);margin-top:auto}
+.def.mid .k{color:var(--pine)}
+.def.active{border-color:var(--amber);box-shadow:0 10px 22px -12px rgba(var(--glow2-rgb),.4);transform:translateY(-3px)}
+
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tcard{background:linear-gradient(165deg,var(--surface),var(--sunk));border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0;
+  box-shadow:0 3px 10px rgba(var(--shadow-rgb),.06)}
+.tcard .vs{font-family:var(--f-mono);font-size:12px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.tcard p{font-size:16px;line-height:1.45}
+.tcard .sst{margin-top:auto;background:linear-gradient(165deg,var(--amber-soft),var(--surface));border:1px solid rgba(var(--glow2-rgb),.25);border-radius:10px;padding:10px;font-size:15px}
+.tcard .sst b{font-family:var(--f-display)}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:linear-gradient(165deg,var(--surface),var(--sunk));border-radius:12px;padding:10px 14px;text-align:left;display:flex;flex-direction:column;gap:2px;min-width:0;
+  box-shadow:0 1px 3px rgba(var(--shadow-rgb),.06);transition:transform .15s ease,box-shadow .15s ease}
+.tabs button:hover{transform:translateY(-2px)}
+.tabs button .a{font-family:var(--f-display);font-weight:650;font-size:17px}
+.tabs button .q{font-size:13px;color:var(--muted)}
+.tabs button[aria-selected="true"]{border-color:var(--pine);background:linear-gradient(165deg,var(--pine-soft),var(--surface));box-shadow:0 6px 14px -8px rgba(var(--glow-rgb),.4)}
+.panel{background:linear-gradient(165deg,var(--surface),var(--sunk));border:1px solid var(--line);border-radius:14px;padding:18px;font-size:18px;line-height:1.45;box-shadow:0 3px 10px rgba(var(--shadow-rgb),.06)}
+.authors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.author{border-top:3px solid var(--pine);padding-top:8px;font-size:15px;line-height:1.35;min-width:0}
+.author b{font-family:var(--f-display);font-weight:600;font-size:17px;display:block}
+.ideas{display:flex;flex-wrap:wrap;gap:8px}
+.ideas span{background:linear-gradient(165deg,var(--pine-soft),var(--surface));border:1px solid rgba(var(--glow-rgb),.2);border-radius:99px;padding:6px 12px;font-size:15px}
+
+.case{background:linear-gradient(165deg,var(--surface),var(--sunk));border:1px solid var(--line);border-left:6px solid var(--amber);border-radius:14px;padding:18px 20px;font-size:clamp(18px,1.9vw,23px);line-height:1.45;
+  box-shadow:0 4px 14px rgba(var(--shadow-rgb),.08)}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.qs>.q{background:linear-gradient(165deg,var(--surface),var(--sunk));border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0;box-shadow:0 2px 8px rgba(var(--shadow-rgb),.06)}
+.q .lens{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--pine)}
+.q .txt{font-family:var(--f-display);font-weight:600;font-size:19px;line-height:1.2}
+.q .hint{font-size:15px;line-height:1.4;background:var(--pine-soft);border-radius:10px;padding:10px}
+.link{border:0;background:none;padding:0;color:var(--pine);font-family:var(--f-display);font-weight:600;font-size:14px;text-align:left;text-decoration:underline;text-underline-offset:3px}
+
+.synth{font-family:var(--f-display);font-weight:650;font-size:clamp(28px,4.2vw,54px);line-height:1.1;max-width:26ch;
+  color:var(--pine);background:linear-gradient(120deg,var(--pine) 10%,var(--amber) 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.qa{display:flex;flex-direction:column;gap:14px}
+.qa div{background:linear-gradient(165deg,var(--surface),var(--sunk));border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px;box-shadow:0 2px 8px rgba(var(--shadow-rgb),.06)}
+.qa b{font-family:var(--f-display);font-weight:600;font-size:18px}
+.lupa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lupa div{background:linear-gradient(165deg,var(--surface),var(--sunk));border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.4;min-width:0;box-shadow:0 1px 4px rgba(var(--shadow-rgb),.05)}
+.lupa b{font-family:var(--f-display);font-weight:600;display:block;font-size:16px;margin-bottom:2px;color:var(--pine)}
+
+/* guión */
+.notes{border-left:1px solid var(--line);background:var(--surface);overflow:auto;min-width:0;padding:20px 20px 28px}
+.nb .ttl{font-family:var(--f-display);font-weight:750;font-size:20px;line-height:1.15}
+.nb .time{font-family:var(--f-mono);font-size:13px;color:var(--amber-ink);background:var(--amber-soft);display:inline-block;border-radius:6px;padding:2px 8px;margin-top:6px}
+.nb h4{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--pine);margin:18px 0 6px}
+.nb h4.sst{color:var(--amber-ink);background:var(--amber-soft);display:inline-block;padding:2px 8px;border-radius:6px}
+.nb p{font-size:16px;line-height:1.55;margin:0 0 10px;max-width:62ch}
+.nb p.do{font-family:var(--f-display);font-size:14px;color:var(--muted);border-left:3px solid var(--amber);padding-left:10px}
+.nb p.meta{font-size:14px;margin-bottom:6px}
+.nb p.warn{font-size:14px;background:var(--amber-soft);border-radius:8px;padding:8px 10px}
+.nb ul{margin:0 0 10px;padding-left:20px}
+.nb li{font-size:15px;line-height:1.5;margin-bottom:6px}
+
+.foot{display:flex;align-items:center;gap:10px;position:relative;background:var(--surface);
+  padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  box-shadow:0 -1px 0 rgba(var(--shadow-rgb),.05),0 -6px 18px -14px rgba(var(--shadow-rgb),.35)}
+.foot::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,var(--amber),var(--pine) 60%,var(--pine))}
+.dots{display:flex;gap:6px;flex:1;flex-wrap:wrap;justify-content:center}
+.dots button{width:28px;height:8px;border-radius:4px;border:0;background:var(--sunk);padding:0;transition:transform .2s ease,background .2s ease}
+.dots button.annex{background:transparent;border:1px dashed var(--muted)}
+.dots button[aria-current="true"]{background:linear-gradient(90deg,var(--pine),var(--amber));transform:scaleX(1.3);box-shadow:0 2px 6px -1px rgba(var(--glow2-rgb),.5)}
+.count{font-family:var(--f-mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;background:var(--sunk);padding:4px 10px;border-radius:99px}
+
+.overlay{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;
+  padding-top:calc(env(safe-area-inset-top,0px) + 24px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 40px);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.overlay .inner{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:8px}
+.overlay .top{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:1}
+.overlay section{border-top:1px solid var(--line);padding-top:18px;margin-top:14px}
+.overlay .nb p{font-size:17px}
+.overlay .nb .ttl{font-size:24px}
+
+@media (max-width:900px){
+  .app.notes-open .main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,45%)}
+  .notes{border-left:0;border-top:1px solid var(--line)}
+  .cover,.split{grid-template-columns:1fr}
+  .virtues,.authors{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .three,.defs{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .cols,.qs,.lupa,.choice{grid-template-columns:1fr}
+  .stairs{grid-template-columns:1fr;min-height:0}
+  .step{height:auto!important;border-radius:10px}
+  .brand .tag{display:none}
+  .btn .kbd{display:none}
+  .with-art{grid-template-columns:1fr}
+  .with-art .art{width:55%;justify-self:center}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Al pasar el mouse: un poco más claro. Al seleccionar: claramente más claro. */
+.btn{background:linear-gradient(180deg,var(--surface),var(--sunk))}
+.btn:hover,.virtue:hover,.tabs button:hover,.choice button:hover,.step:hover,.def:hover,.qs>.q:hover{
+  background:linear-gradient(165deg,var(--lift-2),var(--surface));border-color:rgba(var(--glow-rgb),.55)}
+.step:hover{border-top-color:var(--amber)}
+.seg button:hover{background:var(--lift-2)}
+.seg button[aria-pressed="true"]{background:linear-gradient(135deg,var(--lift),#6D52C9);color:#fff}
+.tabs button[aria-selected="true"],
+.choice button[aria-pressed="true"]{background:linear-gradient(165deg,var(--lift),var(--lift-2));border-color:var(--pine);box-shadow:0 8px 22px -10px rgba(var(--glow-rgb),.7)}
+.tabs button[aria-selected="true"] .q{color:var(--ink)}
+.virtue[aria-expanded="true"]{background:linear-gradient(165deg,var(--lift-amber),var(--lift-2));border-color:var(--amber);box-shadow:0 10px 24px -10px rgba(var(--glow2-rgb),.6)}
+.virtue[aria-expanded="true"] .d{color:var(--ink)}
+.def.active{background:linear-gradient(165deg,var(--lift),var(--lift-2));border-color:var(--amber)}
+.def.active .src{color:var(--ink)}
+.dims li{background:var(--sunk)}
+.dims li.on{background:linear-gradient(165deg,var(--lift),var(--lift-2));border-color:rgba(var(--glow-rgb),.6)}
+.col.revealed{background:linear-gradient(165deg,var(--lift-2),var(--surface))}
+.col.revealed .reveal{color:var(--ink)}
+.q .hint:not([hidden]){background:linear-gradient(165deg,var(--lift),var(--lift-2));color:var(--ink)}
+.item{background:var(--lift-2)}
+.add input{background:var(--sunk)}
+
+/* ===== Propuesta: vidrio esmerilado sobre fondo desenfocado ===== */
+:root{
+  color-scheme:dark;
+  --bg:#0B1E21; --ink:#F3F8F8; --muted:#B4C8C7; --line:rgba(255,255,255,.28);
+  --pine:#8FE3D9; --pine-soft:rgba(143,227,217,.14);
+  --amber:#FFB46B; --amber-soft:rgba(255,180,107,.18); --amber-ink:#FFDCB8;
+  --slate:#A9C2FF; --slate-soft:rgba(169,194,255,.14);
+  --surface:rgba(255,255,255,.07); --sunk:rgba(255,255,255,.04);
+  --lift:rgba(255,255,255,.24); --lift-2:rgba(255,255,255,.13); --lift-amber:rgba(255,180,107,.28);
+  --glow-rgb:143,227,217; --glow2-rgb:255,180,107;
+  --sheen:linear-gradient(115deg,rgba(255,255,255,.17) 0%,rgba(255,255,255,.05) 40%,rgba(255,255,255,0) 40.4%,rgba(255,255,255,.035) 100%);
+  --glass:rgba(255,255,255,.07); --glass-hover:rgba(255,255,255,.13); --glass-on:rgba(255,255,255,.22);
+  --edge:rgba(255,255,255,.32); --edge-hover:rgba(255,255,255,.6);
+  --f-display:"Barlow Condensed","Source Sans 3","Segoe UI",Arial,sans-serif;
+  --f-body:"Barlow","Source Sans 3","Segoe UI",Arial,sans-serif;
+  --f-mono:"Barlow Condensed","Segoe UI",Arial,sans-serif;
+}
+
+/* Fondo: escena desenfocada en verde azulado con luces cálidas */
+body{background:#0B1E21}
+body::before{top:-8vh;left:-8vw;right:auto;bottom:auto;width:116vw;height:116vh;transform:none;border-radius:0;opacity:1;filter:blur(38px);
+  background:
+    radial-gradient(26% 20% at 22% 74%,rgba(226,124,50,.55),transparent 70%),
+    radial-gradient(20% 16% at 68% 86%,rgba(206,110,42,.45),transparent 70%),
+    radial-gradient(16% 14% at 46% 62%,rgba(240,150,80,.28),transparent 70%),
+    radial-gradient(30% 30% at 82% 22%,rgba(70,130,128,.55),transparent 70%),
+    radial-gradient(40% 35% at 14% 14%,rgba(44,96,100,.6),transparent 70%),
+    radial-gradient(30% 26% at 60% 30%,rgba(30,70,72,.7),transparent 70%),
+    linear-gradient(160deg,#18393C 0%,#0E2427 55%,#152B2A 100%)}
+body::after{top:0;left:0;right:auto;bottom:auto;width:100vw;height:100vh;transform:none;border-radius:0;opacity:1;
+  background:
+    radial-gradient(circle at 12% 40%,rgba(255,214,160,.10) 0 3.2vmax,transparent 3.4vmax),
+    radial-gradient(circle at 88% 64%,rgba(255,214,160,.09) 0 2.4vmax,transparent 2.6vmax),
+    radial-gradient(circle at 74% 12%,rgba(200,240,235,.08) 0 2vmax,transparent 2.2vmax),
+    radial-gradient(circle at 34% 90%,rgba(255,200,140,.10) 0 2.8vmax,transparent 3vmax),
+    radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.5) 100%)}
+
+/* Tipografía */
+body{font-size:17.5px}
+h1,h2,h3{font-weight:600;letter-spacing:.02em}
+h1{background:none;-webkit-text-fill-color:#fff;color:#fff;font-size:clamp(44px,7.2vw,96px);line-height:.98;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+h2{font-size:clamp(30px,4.3vw,54px)}
+h2::after{width:96px;height:10px;bottom:-2px;border-radius:0;
+  background:radial-gradient(circle at calc(100% - 5px) 50%,#fff 0 3.5px,rgba(255,255,255,.25) 4px 5px,transparent 5.5px),
+             linear-gradient(rgba(255,255,255,.75),rgba(255,255,255,.75)) no-repeat 0 50%/calc(100% - 9px) 1.5px}
+.synth{background:none;-webkit-text-fill-color:#fff;color:#fff;font-weight:600;text-shadow:0 4px 30px rgba(0,0,0,.35)}
+.eyebrow{color:var(--pine);letter-spacing:.14em;font-size:15px}
+.eyebrow::before{width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.16),0 0 14px rgba(var(--glow-rgb),.9)}
+.ask{font-weight:600;font-size:clamp(30px,4.2vw,52px);letter-spacing:.01em}
+.lead{font-weight:400}
+.hl{background:linear-gradient(transparent 62%,rgba(255,180,107,.38) 62%)}
+.chip,.callout .k,.tcard .vs,.col .num{letter-spacing:.12em}
+
+/* Barras de arriba y abajo en vidrio */
+.bar,.foot{background:rgba(255,255,255,.05);backdrop-filter:blur(16px) saturate(130%);-webkit-backdrop-filter:blur(16px) saturate(130%);box-shadow:none}
+.bar{border-bottom:1px solid rgba(255,255,255,.14)}
+.foot{border-top:1px solid rgba(255,255,255,.14)}
+.bar::after,.foot::before{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6) 50%,transparent)}
+.brand{font-size:17px;letter-spacing:.06em;text-transform:uppercase}
+.chev{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle,#fff 0 3px,transparent 3.5px);border:1.5px solid rgba(255,255,255,.85);box-shadow:0 0 0 4px rgba(255,255,255,.12),0 0 14px rgba(var(--glow-rgb),.6)}
+.dots button{background:rgba(255,255,255,.2);height:6px}
+.dots button.annex{border-color:rgba(255,255,255,.5)}
+.dots button[aria-current="true"]{background:#fff;box-shadow:0 0 12px rgba(255,255,255,.7)}
+
+/* Tarjetas de vidrio */
+.col,.step,.callout,.virtue,.choice button,.def,.tcard,.tabs button,.panel,.qa div,.seg,.chip,.btn,.item,.dims li,.add input,.count,.thesis{
+  background:var(--sheen),var(--glass);border:1px solid var(--edge);border-radius:18px;
+  backdrop-filter:blur(14px) saturate(130%);-webkit-backdrop-filter:blur(14px) saturate(130%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 14px 32px -20px rgba(0,0,0,.75)}
+.btn,.chip,.count,.seg{border-radius:99px}
+.item,.dims li,.add input{border-radius:12px}
+.callout.amber{background:var(--sheen),rgba(255,180,107,.11);border-color:rgba(255,200,150,.5)}
+.thesis{border-left:3px solid var(--amber);border-radius:6px 18px 18px 6px;padding:14px 18px}
+.add input::placeholder{color:rgba(255,255,255,.55)}
+.empty{border-color:rgba(255,255,255,.3)}
+.ic{color:var(--pine)}
+.ic.sst{color:var(--amber)}
+
+/* Doble contorno, como en las tarjetas de referencia */
+.step:not(:focus-visible),.tcard,.col{outline:1px solid rgba(255,255,255,.2);outline-offset:5px}
+
+/* Burbujas numeradas */
+.stairs{counter-reset:st}
+.three{counter-reset:tc;padding-top:12px}
+.stairs .step{counter-increment:st;position:relative;padding-top:30px;border-radius:18px}
+.three .tcard{counter-increment:tc;position:relative;padding-top:32px}
+.stairs .step::before,.three .tcard::before{position:absolute;top:-24px;right:16px;width:48px;height:48px;border-radius:50%;
+  display:grid;place-items:center;font-family:var(--f-display);font-weight:600;font-size:22px;color:#fff;
+  background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.42),rgba(255,255,255,.1) 58%,rgba(255,255,255,.05));
+  border:1.5px solid rgba(255,255,255,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 18px -8px rgba(0,0,0,.7)}
+.stairs .step::before{content:counter(st,decimal-leading-zero)}
+.three .tcard::before{content:counter(tc,decimal-leading-zero)}
+.stairs{padding-top:24px}
+.stairs::before{display:none}
+.step{border-top:1px solid var(--edge)}
+
+/* Anillos en la portada */
+.slide[data-id="portada"]{position:relative}
+.slide[data-id="portada"]::before,.slide[data-id="portada"]::after{content:"";position:absolute;pointer-events:none;z-index:-1;border-radius:50%;aspect-ratio:1}
+.slide[data-id="portada"]::before{right:0;top:50%;width:min(50vw,540px);transform:translateY(-50%);opacity:.75;
+  background:radial-gradient(circle,rgba(255,255,255,.09) 0 29%,transparent 29.5% 35.5%,rgba(255,255,255,.55) 35.7% 36.3%,transparent 36.6% 43.5%,rgba(255,255,255,.18) 43.7% 47%,transparent 47.3% 52%,rgba(255,255,255,.4) 52.2% 52.8%,transparent 53.1%)}
+.slide[data-id="portada"]::after{right:calc(min(50vw,540px)*.12);top:50%;width:calc(min(50vw,540px)*.76);transform:translateY(-50%) rotate(-28deg);
+  border:3px solid transparent;border-top-color:rgba(255,255,255,.55);border-right-color:rgba(255,255,255,.3);opacity:.8}
+
+/* Controles */
+.btn.solid,.seg button[aria-pressed="true"]{background:rgba(255,255,255,.9);color:#0B1E21;border-color:#fff;box-shadow:0 0 22px -4px rgba(255,255,255,.55)}
+.seg button{border-radius:99px}
+.spectrum input::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--slate),#fff 50%,var(--amber))}
+.spectrum input::-moz-range-track{height:4px;background:linear-gradient(90deg,var(--slate),#fff 50%,var(--amber))}
+.spectrum input::-webkit-slider-thumb{width:28px;height:28px;margin-top:-12px;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.7),rgba(255,255,255,.2));border:2px solid #fff;box-shadow:0 0 18px rgba(255,255,255,.5)}
+.spectrum input::-moz-range-thumb{width:28px;height:28px;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.7),rgba(255,255,255,.2));border:2px solid #fff;box-shadow:0 0 18px rgba(255,255,255,.5)}
+.ends span:nth-child(2){color:#fff}
+.author{border-top:1px solid rgba(255,255,255,.5);position:relative;padding-top:12px}
+.author::before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 8px rgba(255,255,255,.8)}
+.col.revealed[data-k="ley"]{border-top:3px solid var(--slate)}
+.col.revealed[data-k="costo"]{border-top:3px solid var(--amber)}
+.col.revealed[data-k="persona"]{border-top:3px solid var(--pine)}
+.dims li.on .dot{background:var(--pine);border-color:#fff}
+
+/* Pasar el mouse: el vidrio se aclara un poco. Seleccionar: se aclara bastante. */
+.btn:hover,.virtue:hover,.tabs button:hover,.choice button:hover,.step:hover,.def:hover,.col:hover{
+  background:var(--sheen),var(--glass-hover);border-color:var(--edge-hover)}
+.step:hover{border-top-color:var(--edge-hover);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 18px 34px -18px rgba(0,0,0,.8)}
+.seg button:hover{background:rgba(255,255,255,.12)}
+.tabs button[aria-selected="true"],.choice button[aria-pressed="true"],.def.active,.dims li.on,.col.revealed{
+  background:var(--sheen),var(--glass-on);border-color:rgba(255,255,255,.85);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 1px rgba(255,255,255,.25),0 0 30px -8px rgba(var(--glow-rgb),.6)}
+.virtue[aria-expanded="true"]{background:var(--sheen),rgba(255,200,150,.22);border-color:rgba(255,220,190,.9);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 30px -8px rgba(var(--glow2-rgb),.7)}
+.def.active{transform:translateY(-3px)}
+.item{background:var(--sheen),rgba(255,255,255,.12)}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-persona" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21c.6-4.6 3.8-7.5 8-7.5s7.4 2.9 8 7.5"/></symbol>
+  <symbol id="i-brujula" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+  <symbol id="i-grupo" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="9" r="2.3"/><circle cx="19" cy="9" r="2.3"/><path d="M7 20c.4-3.4 2.4-5.5 5-5.5s4.6 2.1 5 5.5M1.5 18c.3-2.3 1.6-3.7 3.5-3.7M22.5 18c-.3-2.3-1.6-3.7-3.5-3.7"/></symbol>
+  <symbol id="i-circulo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" stroke-dasharray="2 2.5"/><circle cx="12" cy="3.5" r="2"/><circle cx="20" cy="9.5" r="2"/><circle cx="17" cy="19" r="2"/><circle cx="7" cy="19" r="2"/><circle cx="4" cy="9.5" r="2"/></symbol>
+  <symbol id="i-balanza" viewBox="0 0 24 24"><path d="M12 4v16M8 20h8M4 7h16M4 7l-2.5 6.5h5zM20 7l-2.5 6.5h5z"/></symbol>
+  <symbol id="i-balanza-des" viewBox="0 0 24 24"><path d="M12 4v16M8 20h8M4 9l16-4M4 9l-2.5 6.5h5zM20 5l-2.5 6.5h5z"/></symbol>
+  <symbol id="i-mapa" viewBox="0 0 24 24"><path d="M5 2.5c2-.5 3.5.5 4.5 2 1 1.2 2.5 1 4 1.6 2.5 1 4.6 2.2 5.5 4.2.4 1.2-.5 2.3-1.6 3.2-1.4 1.2-2 3-3 4.8-.8 1.6-1.7 3.3-2.8 3.4-.8 0-.9-1.6-.8-3 .1-2-.6-3.6-2-5-1.3-1.3-2.4-2.6-2.4-4.4 0-1.4-.8-2-2-2.6-.8-.5-.8-1.8-.4-2.4z"/></symbol>
+  <symbol id="i-libro" viewBox="0 0 24 24"><path d="M3 5.5c3-1 6.5-.5 9 1.5 2.5-2 6-2.5 9-1.5v13c-3-1-6.5-.5-9 1.5-2.5-2-6-2.5-9-1.5z"/><path d="M12 7v13"/></symbol>
+  <symbol id="i-moneda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M15 9c-.8-1.3-5.5-1.5-5.5.8 0 2.8 6 1.6 6 4.3 0 2.3-4.8 2.4-6 .8M12 5.5v2M12 16.5v2"/></symbol>
+  <symbol id="i-corazon" viewBox="0 0 24 24"><path d="M12 20.5C5 15.5 2.5 11.5 3.5 7.8 4.5 4.2 9 3.3 12 6.8c3-3.5 7.5-2.6 8.5 1 1 3.7-1.5 7.7-8.5 12.7z"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 2.5l7.5 2.8v6c0 4.7-3.2 8-7.5 10.2-4.3-2.2-7.5-5.5-7.5-10.2v-6z"/><path d="M8.5 11.8l2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M12 8.5V13l3.2 2.2M9.5 2.5h5"/></symbol>
+  <symbol id="i-casco" viewBox="0 0 24 24"><path d="M4 16c0-5 3.6-8.5 8-8.5s8 3.5 8 8.5"/><path d="M2 16h20v2.5H2z"/><path d="M10 7.5v4.5M14 7.5v4.5"/></symbol>
+  <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3L22 20H2z"/><path d="M12 9.5v5"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></symbol>
+</defs></svg>
+
+<div class="app" id="app">
+  <header class="bar">
+    <div class="brand"><span class="chev" aria-hidden="true"></span><span>Una apuesta por la vida</span><span class="tag">Cap. 1 · Humanismo, Sociedad y Ética</span></div>
+    <div class="spacer"></div>
+  </header>
+
+  <div class="main">
+    <main class="stage" id="stage">
+
+      <section class="slide" data-id="portada">
+        <div class="eyebrow">Especialización en SST · Ética y formación ciudadana</div>
+        <div class="cover">
+          <h1>Una apuesta por la vida</h1>
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <p class="thesis">Un proyecto social humano necesita una idea sólida de persona, con una <b>dignidad que nadie concede</b>, capacidad de <b>razonar</b> y una vida que se realiza <b>en sociedad</b>.</p>
+            <div class="meta"><span class="chip">Capítulo 1 · pp. 8–25</span><span class="chip">40 minutos</span><span class="chip">Tema y discusión</span></div>
+          </div>
+        </div>
+        <p class="lead muted">Hoy leemos un texto de filosofía con los ojos de quien trabaja en Seguridad y Salud en el Trabajo.</p>
+      </section>
+
+      <section class="slide" data-id="provocacion" hidden>
+        <div class="eyebrow">Para empezar <span class="min">· 6 min</span></div>
+        <p class="ask">¿Por qué hay que proteger la vida de un trabajador?</p>
+        <p class="muted">Respuestas cortas del grupo. Las ordenamos en tres columnas y al final revelamos el criterio.</p>
+        <div class="cols" id="cols">
+          <div class="col" data-k="ley">
+            <header><span class="label">Columna 1</span><span class="num" data-count>0</span></header>
+            <p class="reveal" hidden><svg class="ic " aria-hidden="true"><use href="#i-libro"/></svg><b>Porque lo exige la ley.</b> Es la mirada del positivismo jurídico, para el que lo correcto es lo que manda la norma.</p>
+            <div class="items"></div>
+            <form class="add"><input id="in-ley" placeholder="Escribir respuesta…" aria-label="Respuesta para la columna 1"><button class="btn" type="submit">+</button></form>
+          </div>
+          <div class="col" data-k="costo">
+            <header><span class="label">Columna 2</span><span class="num" data-count>0</span></header>
+            <p class="reveal" hidden><svg class="ic " aria-hidden="true"><use href="#i-moneda"/></svg><b>Porque los accidentes cuestan.</b> Es la mirada del homo economicus, que mide a la persona por lo que produce o lo que cuesta.</p>
+            <div class="items"></div>
+            <form class="add"><input id="in-costo" placeholder="Escribir respuesta…" aria-label="Respuesta para la columna 2"><button class="btn" type="submit">+</button></form>
+          </div>
+          <div class="col" data-k="persona">
+            <header><span class="label">Columna 3</span><span class="num" data-count>0</span></header>
+            <p class="reveal" hidden><svg class="ic " aria-hidden="true"><use href="#i-corazon"/></svg><b>Porque es una persona.</b> Es el punto de partida del capítulo, la dignidad que nadie otorga.</p>
+            <div class="items"></div>
+            <form class="add"><input id="in-persona" placeholder="Escribir respuesta…" aria-label="Respuesta para la columna 3"><button class="btn" type="submit">+</button></form>
+          </div>
+        </div>
+        <div class="row"><button class="btn solid" id="revealBtn">Revelar el criterio</button><button class="btn" id="clearCols">Vaciar columnas</button></div>
+      </section>
+
+      <section class="slide" data-id="escalera" hidden>
+        <div class="eyebrow">Clave de lectura <span class="min">· 1 min</span></div>
+        <h2>Un solo argumento en cinco peldaños</h2>
+        <p class="muted">Cada peldaño se apoya en el anterior. Si los nombres se enredan, vuelvan a esta escalera.</p>
+        <div class="stairs">
+          <button class="step" data-go="persona"><span class="n"><svg class="ic " aria-hidden="true"><use href="#i-persona"/></svg>Peldaño 1</span><span class="t">La persona</span><span class="q">¿Qué es el ser humano?</span></button>
+          <button class="step" data-go="etica"><span class="n"><svg class="ic " aria-hidden="true"><use href="#i-brujula"/></svg>Peldaño 2</span><span class="t">La ética</span><span class="q">Entonces, ¿qué significa obrar bien?</span></button>
+          <button class="step" data-go="biencomun"><span class="n"><svg class="ic " aria-hidden="true"><use href="#i-circulo"/></svg>Peldaño 3</span><span class="t">El bien común</span><span class="q">Si somos sociales, ¿para qué existe la sociedad?</span></button>
+          <button class="step" data-go="tensiones"><span class="n"><svg class="ic " aria-hidden="true"><use href="#i-balanza-des"/></svg>Peldaño 4</span><span class="t">Las tensiones</span><span class="q">¿Qué impide lograrlo?</span></button>
+          <button class="step" data-go="latam"><span class="n"><svg class="ic " aria-hidden="true"><use href="#i-mapa"/></svg>Peldaño 5</span><span class="t">América Latina</span><span class="q">¿Cómo se ve todo esto en nuestra región?</span></button>
+        </div>
+      </section>
+
+      <section class="slide" data-id="persona" hidden>
+        <div class="eyebrow">Peldaño 1 · La persona <span class="min">· 3 min · sección 1.3</span></div>
+        <h2>La forma de entender al ser humano decide cómo lo tratamos</h2>
+        <div class="row"><div class="seg" id="lens" role="group" aria-label="Enfoque sobre el ser humano">
+          <button data-lens="cuerpo" aria-pressed="false">Solo cuerpo</button>
+          <button data-lens="espiritu" aria-pressed="false">Solo espíritu</button>
+          <button data-lens="integral" aria-pressed="true">Humanismo integral</button>
+        </div></div>
+        <div class="split">
+          <div class="callout">
+            <span class="k">Lo que ve un programa de SST con este enfoque</span>
+            <ul class="dims" id="dims">
+              <li data-d="c"><span class="dot"></span><span>Riesgo físico (ruido, vibración, temperatura)</span></li>
+              <li data-d="c"><span class="dot"></span><span>Riesgo químico y biológico</span></li>
+              <li data-d="c"><span class="dot"></span><span>Carga física y ergonomía</span></li>
+              <li data-d="c"><span class="dot"></span><span>Turnos, jornada y fatiga</span></li>
+              <li data-d="m"><span class="dot"></span><span>Riesgo psicosocial (estrés, acoso, presión)</span></li>
+              <li data-d="e"><span class="dot"></span><span>Sentido del trabajo y reconocimiento</span></li>
+              <li data-d="e"><span class="dot"></span><span>Relaciones y participación</span></li>
+            </ul>
+          </div>
+          <div class="callout amber">
+            <span class="k" id="lensName">Humanismo integral</span>
+            <p class="big" id="lensText"></p>
+            <p class="muted" id="lensWho"></p>          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-id="etica" hidden>
+        <div class="eyebrow">Peldaño 2 · La ética <span class="min">· 3 min · sección 1.3</span></div>
+        <h2>La ética como camino para crecer como personas</h2>
+        <p class="lead">Todos buscamos un fin último, la <span class="hl">felicidad entendida como vida lograda</span>. Se alcanza con virtudes, que son hábitos estables de obrar bien.</p>
+        <div class="virtues" id="virtues">
+          <button class="virtue" aria-expanded="false"><span class="t"><svg class="ic " aria-hidden="true"><use href="#i-brujula"/></svg>Prudencia</span><span class="d">Decidir bien en la situación concreta.</span><span class="s">Revisar el sitio antes de firmar el permiso de alturas, en lugar de llenarlo desde la oficina.</span></button>
+          <button class="virtue" aria-expanded="false"><span class="t"><svg class="ic " aria-hidden="true"><use href="#i-balanza"/></svg>Justicia</span><span class="d">Dar a cada uno lo que le corresponde.</span><span class="s">El contratista recibe la misma línea de vida, la misma inducción y el mismo examen médico que el trabajador de planta.</span></button>
+          <button class="virtue" aria-expanded="false"><span class="t"><svg class="ic " aria-hidden="true"><use href="#i-escudo"/></svg>Fortaleza</span><span class="d">Sostener lo correcto bajo presión.</span><span class="s">Parar una tarea de alto riesgo aunque el cliente espere y el jefe pida terminar.</span></button>
+          <button class="virtue" aria-expanded="false"><span class="t"><svg class="ic " aria-hidden="true"><use href="#i-reloj"/></svg>Templanza</span><span class="d">Moderar los excesos.</span><span class="s">Si una meta solo se cumple con el equipo agotado, el exceso es de la organización.</span></button>
+        </div>
+        <div class="callout">
+          <span class="k">Ley moral natural (Sacheri) · Pregunta al grupo</span>
+          <div class="choice" id="lawChoice">
+            <button data-v="pos" aria-pressed="false">“Es justo porque está en la ley.”</button>
+            <button data-v="nat" aria-pressed="false">“Está en la ley porque es justo.”</button>
+          </div>
+          <p class="big" id="lawOut">Elijan una frase. Cada una corresponde a una manera distinta de entender el derecho.</p>
+        </div>
+      </section>
+
+      <section class="slide" data-id="biencomun" hidden>
+        <div class="eyebrow">Peldaño 3 · Sociedad y bien común <span class="min">· 4 min · secciones 1.3 y 1.4</span></div>
+        <h2>El bien común es “de todos y de cada uno”</h2>
+        <p class="lead">El texto lo define como el <span class="hl">conjunto de condiciones sociales</span> que permiten a todos y a cada uno desarrollarse. No equivale a sumar lo que le conviene a cada individuo.</p>
+        <div class="callout spectrum">
+          <div class="ends"><span>← Todos</span><span>Bien común</span><span>Cada uno →</span></div>
+          <input type="range" id="spec" min="0" max="100" value="50" aria-label="Mover entre colectivismo e individualismo">
+          <div class="verdict">
+            <h3 id="specTitle">Bien común</h3>
+            <p class="big" id="specText"></p>
+          </div>
+        </div>
+        <div class="defs">
+          <div class="def" data-zone="col"><span class="k"><svg class="ic " aria-hidden="true"><use href="#i-grupo"/></svg>Colectivismo</span><p>Pone al grupo (el Estado, la clase, la nación o la empresa) por encima de la persona. La persona vale en la medida en que sirve a los fines del grupo, y se acepta sacrificarla cuando el resultado lo exige.</p><p class="src">Para Maritain, anula a la persona (p. 16).</p></div>
+          <div class="def mid" data-zone="bc"><span class="k"><svg class="ic " aria-hidden="true"><use href="#i-circulo"/></svg>Bien común</span><p>Reconoce que la persona vale por sí misma y que solo se realiza con los demás. No sacrifica a nadie por el grupo ni deja a nadie solo.</p><p class="src">Pertenece “a todos y a cada uno” (p. 16).</p></div>
+          <div class="def" data-zone="ind"><span class="k"><svg class="ic " aria-hidden="true"><use href="#i-persona"/></svg>Individualismo</span><p>Toma al individuo aislado como centro y medida de todo. La sociedad es una suma de personas que buscan su propio interés, y cada una responde solo por sí misma.</p><p class="src">Para Maritain, fragmenta la sociedad (p. 16).</p></div>
+        </div>
+        <div class="split">
+          <div class="callout"><span class="k">La política</span><p>Es legítima solo si sirve al bien común. Su tarea es servir a la comunidad y no acumular poder.</p></div>
+          <div class="callout"><span class="k">Adela Cortina</span><p>El bien común se construye en diálogo con todos los afectados. Nadie lo decreta desde arriba.</p></div>
+        </div>
+      </section>
+
+      <section class="slide" data-id="tensiones" hidden>
+        <div class="eyebrow">Peldaño 4 · Los obstáculos <span class="min">· 3 min · sección 1.3</span></div>
+        <h2>Tres tensiones que el capítulo no esconde</h2>
+        <div class="three">
+          <article class="tcard">
+            <span class="vs">Ley natural y ley positiva</span>
+            <h3>Lo legal no siempre es justo</h3>
+            <p>Para el positivismo jurídico una ley vale si se aprobó por el procedimiento correcto. Sacheri advierte que así se pueden legalizar injusticias, y el texto presenta la desobediencia civil como deber moral en casos extremos.</p>          </article>
+          <article class="tcard">
+            <span class="vs">Lo universal y los excluidos</span>
+            <h3>¿Quién queda por fuera?</h3>
+            <p>Dussel desconfía incluso del humanismo, porque la ética europea justificó muchas veces la exclusión de indígenas, afrodescendientes y pobres, la “otredad”. Propone pensar el bien común desde la víctima.</p>          </article>
+          <article class="tcard">
+            <span class="vs">Fe y pluralismo</span>
+            <h3>Distinguir sin separar</h3>
+            <p>Para Maritain, el creyente participa desde sus convicciones y dialoga con los demás. Cortina habla de “mínimos de justicia”, los acuerdos que compartimos aunque cada uno tenga su propia idea de felicidad.</p>          </article>
+        </div>
+        <div class="callout amber"><span class="k"><svg class="ic sst" aria-hidden="true"><use href="#i-casco"/></svg>Conexión con nuestro campo · p. 15</span><p class="big">Según el texto, una economía orientada por el humanismo integral exige “la garantía de condiciones laborales dignas”.</p></div>
+      </section>
+
+      <section class="slide" data-id="latam" hidden>
+        <div class="eyebrow">Peldaño 5 · América Latina <span class="min">· 3 min · secciones 1.4 a 1.6</span></div>
+        <h2>Tres enfoques para mirar la desigualdad</h2>
+        <div class="tabs" role="tablist" id="tabs">
+          <button role="tab" aria-selected="true" data-t="0"><span class="a">Maritain</span><span class="q">¿Qué buscamos?</span></button>
+          <button role="tab" aria-selected="false" data-t="1"><span class="a">Nussbaum</span><span class="q">¿Cómo lo medimos?</span></button>
+          <button role="tab" aria-selected="false" data-t="2"><span class="a">Dussel</span><span class="q">¿Desde dónde miramos?</span></button>
+        </div>
+        <div class="panel" id="tabPanel" role="tabpanel"></div>
+        <div class="authors">
+          <div class="author"><b>Sacheri</b>La dignidad es propia de la persona y el Estado no la concede. Defiende la subsidiariedad.</div>
+          <div class="author"><b>Scannone</b>Una justicia comunitaria e intercultural, con un “bien común intercultural”.</div>
+          <div class="author"><b>Carriquiry</b>Un bien común que incluye lo cultural, lo ecológico y lo espiritual.</div>
+          <div class="author"><b>Vidal</b>La dignidad llevada a la violencia, el desplazamiento y la inequidad de género.</div>
+        </div>
+        <div>
+          <p class="muted" style="margin-bottom:8px">En lo que coinciden</p>
+          <div class="ideas"><span>La dignidad no la otorga el Estado</span><span>La justicia social va más allá del dinero</span><span>Subsidiariedad, sin estatismo ni abandono</span><span>Bien común construido entre culturas</span><span>Formar personas, no solo mano de obra</span></div>
+        </div>
+      </section>
+
+      <section class="slide" data-id="cierre" hidden>
+        <div class="eyebrow">Cierre <span class="min">· 4 min</span></div>
+        <p class="synth">Cumplir la norma es el punto de partida. Proteger a quien trabaja es reconocer su dignidad y construir el bien común en la empresa.</p>
+        <div class="split">
+          <div class="callout amber"><span class="k">Pregunta de salida</span><p class="big">¿Qué peldaño de la escalera le falta más a su lugar de trabajo? Respóndanlo en una frase.</p></div>
+          <div class="callout"><span class="k">Lo que sigue</span><p>El capítulo 2 trata de la persona entendida desde sus relaciones, la autonomía relacional y la solidaridad orgánica.</p><p class="muted">Ahora, 20 minutos para sus preguntas sobre la tarea.</p></div>
+        </div>
+      </section>
+
+      <section class="slide" data-id="preguntas" hidden>
+        <div class="eyebrow">Anexo A · Si preguntan</div>
+        <h2>Tres preguntas que suelen aparecer</h2>
+        <div class="qa">
+          <div><b>“¿Esto no es religioso?”</b><p>El capítulo sostiene que la ley natural es accesible a la razón de cualquier persona, tenga fe o no (p. 15). Los “mínimos de justicia” de Cortina son una ética laica compartida. La raíz cristiana existe, y el texto no la oculta.</p></div>
+          <div><b>“¿Cómo encajan Dussel y Tomás de Aquino?”</b><p>Vale la pena devolverle la pregunta al grupo. El mismo capítulo reconoce, entre sus retos, la tensión entre los principios universales y las particularidades culturales (p. 12).</p></div>
+          <div><b>“¿Bien común e interés general son lo mismo?”</b><p>No. El interés general puede sacrificar a unos en beneficio de la mayoría. El bien común es de todos y de cada uno, así que no admite sacrificar a nadie.</p></div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <footer class="foot">
+    <button class="btn" id="prev" aria-label="Diapositiva anterior">←</button>
+    <div class="dots" id="dots"></div>
+    <span class="count" id="count">1 / 10</span>
+    <button class="btn" id="next" aria-label="Diapositiva siguiente">→</button>
+  </footer>
+</div>
+
+<script>
+function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+// minutos planeados de cada diapositiva (para el cronómetro) y nombres para la navegación
+const TITLES={portada:"Portada",provocacion:"Tres columnas",escalera:"La escalera",persona:"Peldaño 1. La persona",etica:"Peldaño 2. La ética",biencomun:"Peldaño 3. El bien común",tensiones:"Peldaño 4. Las tensiones",latam:"Peldaño 5. América Latina",cierre:"Cierre",preguntas:"Anexo A. Preguntas"};
+
+const LENS={
+  cuerpo:{name:"Materialismo biologicista",text:"Somos un organismo, y estar sano significa no tener lesiones.",who:"Una de las dos visiones incompletas que el capítulo rechaza.",on:["c"]},
+  espiritu:{name:"Espiritualismo desencarnado",text:"Lo que importa es el alma y las condiciones materiales pasan a segundo plano. Se habla de valores y se olvida el ruido o el turno nocturno.",who:"La otra visión incompleta.",on:["e"]},
+  integral:{name:"Humanismo integral",text:"Somos una unidad de cuerpo y espíritu, con una inteligencia que busca la verdad y una voluntad que tiende al bien. Este enfoque obliga a mirar todo a la vez, y por eso el riesgo psicosocial también es salud.",who:"Tomás de Aquino, retomado por Jacques Maritain.",on:["c","m","e"]}
+};
+const TABS=[
+  "<b>El bien común.</b> Pertenece a todos y a cada uno. Evita el colectivismo, que anula a la persona, y el individualismo, que fragmenta la sociedad. Requiere instituciones que garanticen la educación, la salud y la participación sin tratarlas como mercancías.",
+  "<b>Las capacidades.</b> La justicia exige unos mínimos para que cada persona pueda ser y hacer. En su lista están la <span class='hl'>salud corporal</span>, la <span class='hl'>integridad corporal</span> y el <span class='hl'>control sobre el propio entorno</span>, que incluye poder trabajar en condiciones humanas y con el reconocimiento de los compañeros. Sin salud ni educación, las libertades se quedan en el papel.",
+  "<b>Desde las víctimas.</b> Las ideas occidentales de justicia suelen dejar por fuera a los excluidos, como los indígenas, los afrodescendientes y los pobres de las ciudades. Su ética de la liberación parte de la vida concreta del oprimido para construir un bien común que no repita las lógicas coloniales."
+];
+
+const slides=[...document.querySelectorAll('.slide')];
+const ids=slides.map(s=>s.dataset.id);
+const annex=new Set(['preguntas']);
+let cur=0;
+const store={get(k,d){try{const v=localStorage.getItem('apv-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('apv-'+k,JSON.stringify(v))}catch(e){}}};
+const titleOf=id=>TITLES[id]||id;
+
+const dots=document.getElementById('dots');
+ids.forEach((id,i)=>{const b=document.createElement('button');b.setAttribute('aria-label',(i+1)+'. '+titleOf(id));b.title=titleOf(id);if(annex.has(id))b.className='annex';b.onclick=()=>go(i);dots.appendChild(b)});
+
+function go(i){
+  cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>s.hidden=j!==cur);
+  [...dots.children].forEach((d,j)=>d.setAttribute('aria-current',j===cur));
+  document.getElementById('count').textContent=(cur+1)+' / '+slides.length;
+  document.getElementById('stage').scrollTop=0;
+  try{history.replaceState(null,'','#'+ids[cur])}catch(e){}
+  store.set('slide',cur);
+}
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(ids.indexOf(b.dataset.go)));
+
+
+const colData=store.get('cols',{ley:[],costo:[],persona:[]});
+function renderCols(){
+  document.querySelectorAll('.col').forEach(c=>{
+    const k=c.dataset.k,box=c.querySelector('.items');
+    box.innerHTML=colData[k].length?'':'<p class="empty">Aún sin respuestas.</p>';
+    colData[k].forEach((t,i)=>{const d=document.createElement('div');d.className='item';d.innerHTML=`<span>${esc(t)}</span><button aria-label="Quitar">×</button>`;d.querySelector('button').onclick=()=>{colData[k].splice(i,1);store.set('cols',colData);renderCols()};box.appendChild(d)});
+    c.querySelector('[data-count]').textContent=colData[k].length;
+  });
+}
+document.querySelectorAll('.col form').forEach(f=>f.onsubmit=e=>{e.preventDefault();const k=f.closest('.col').dataset.k,inp=f.querySelector('input'),v=inp.value.trim();if(!v)return;colData[k].push(v);inp.value='';store.set('cols',colData);renderCols()});
+let revealed=store.get('revealed',false);
+function setReveal(on){revealed=on;store.set('revealed',on);document.querySelectorAll('.col').forEach(c=>{c.classList.toggle('revealed',on);c.querySelector('.reveal').hidden=!on});document.getElementById('revealBtn').textContent=on?'Ocultar el criterio':'Revelar el criterio'}
+document.getElementById('revealBtn').onclick=()=>setReveal(!revealed);
+document.getElementById('clearCols').onclick=()=>{colData.ley=[];colData.costo=[];colData.persona=[];store.set('cols',colData);renderCols();setReveal(false)};
+renderCols();setReveal(revealed);
+
+function setLens(k){
+  const L=LENS[k];
+  document.querySelectorAll('#lens button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lens===k));
+  document.querySelectorAll('#dims li').forEach(li=>{const on=L.on.includes(li.dataset.d);li.classList.toggle('on',on);li.classList.toggle('off',!on)});
+  document.getElementById('lensName').textContent=L.name;document.getElementById('lensText').textContent=L.text;document.getElementById('lensWho').textContent=L.who;
+}
+document.querySelectorAll('#lens button').forEach(b=>b.onclick=()=>setLens(b.dataset.lens));
+setLens('integral');
+
+document.querySelectorAll('.virtue').forEach(v=>v.onclick=()=>v.setAttribute('aria-expanded',v.getAttribute('aria-expanded')!=='true'));
+
+const LAW={pos:"<b>Positivismo jurídico.</b> Si lo justo depende solo de la ley, cuando la ley cambia también cambia lo justo. Sacheri advierte que así se pueden legalizar injusticias.",nat:"<b>Ley moral natural.</b> La norma reconoce algo que ya era exigible, como no dañar al inocente o respetar la vida. Lo justo va primero y la ley llega después."};
+document.querySelectorAll('#lawChoice button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#lawChoice button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('lawOut').innerHTML=LAW[b.dataset.v]});
+
+const spec=document.getElementById('spec');
+function renderSpec(){const v=+spec.value,t=document.getElementById('specTitle'),p=document.getElementById('specText');
+  if(v<30){t.textContent='Colectivismo';p.textContent='El “todos” aplasta al “cada uno”. La empresa celebra la productividad y da por hecho que alguien se va a lesionar para cumplir el pedido.'}
+  else if(v>70){t.textContent='Individualismo';p.textContent='El “cada uno” se olvida del “todos”. La SST se reduce al autocuidado y la culpa siempre es de quien no usó el EPP.'}
+  else{t.textContent='Bien común';p.textContent='Nadie es sacrificable y nadie se protege solo. Un ambiente seguro no se reparte por partes, y cuando falla para una persona deja de ser seguro para todos.'}
+  const zone=v<30?'col':v>70?'ind':'bc';
+  document.querySelectorAll('.def').forEach(d=>d.classList.toggle('active',d.dataset.zone===zone));}
+spec.oninput=renderSpec;renderSpec();
+
+function setTab(i){document.querySelectorAll('#tabs button').forEach((b,j)=>b.setAttribute('aria-selected',j===i));document.getElementById('tabPanel').innerHTML=TABS[i]}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>setTab(+b.dataset.t));setTab(0);
+
+document.querySelectorAll('[data-hint]').forEach(b=>b.onclick=()=>{const h=b.nextElementSibling;h.hidden=!h.hidden;b.textContent=h.hidden?'Ver pista':'Ocultar pista'});
+
+
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea'))return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+});
+
+const h0=location.hash.slice(1);
+go(ids.includes(h0)?ids.indexOf(h0):store.get('slide',0));
+window.addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(ids.includes(k)&&ids.indexOf(k)!==cur)go(ids.indexOf(k))});
+</script>
+
+</body></html>
